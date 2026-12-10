@@ -1,0 +1,11 @@
+.dashboard { padding: 1rem; font-family: system-ui, sans-serif; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.card .label { color: #666; font-size: .85rem; }
+.card strong { font-size: 1.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+.badge { padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; text-transform: capitalize; }
+.badge.active { background: #d9f5e0; color: #136b2b; }
+.badge.maintenance { background: #fde8c8; color: #8a4b00; }
+.badge.idle { background: #e5e7eb; color: #374151; }
