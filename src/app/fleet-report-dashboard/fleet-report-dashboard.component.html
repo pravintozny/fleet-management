@@ -1,0 +1,34 @@
+<section class="dashboard">
+  <h2>Fleet Report</h2>
+
+  @if (summary$ | async; as s) {
+    <div class="cards">
+      <div class="card"><span class="label">Vehicles</span><strong>{{ s.totalVehicles }}</strong></div>
+      <div class="card"><span class="label">Active</span><strong>{{ s.active }}</strong></div>
+      <div class="card"><span class="label">In maintenance</span><strong>{{ s.maintenance }}</strong></div>
+      <div class="card"><span class="label">Idle</span><strong>{{ s.idle }}</strong></div>
+      <div class="card"><span class="label">Distance (km)</span><strong>{{ s.totalDistanceKm | number }}</strong></div>
+      <div class="card"><span class="label">Fuel (L)</span><strong>{{ s.totalFuelLitres | number }}</strong></div>
+      <div class="card"><span class="label">Avg km/L</span><strong>{{ s.avgKmPerLitre | number: '1.1-1' }}</strong></div>
+      <div class="card"><span class="label">Maintenance cost</span><strong>{{ s.totalMaintenanceCost | currency }}</strong></div>
+    </div>
+  }
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Vehicle</th><th>Status</th><th>Distance (km)</th><th>Fuel (L)</th><th>Maint. cost</th></tr>
+    </thead>
+    <tbody>
+      @for (v of vehicles$ | async; track v.id) {
+        <tr>
+          <td>{{ v.id }}</td>
+          <td>{{ v.name }}</td>
+          <td><span class="badge" [ngClass]="v.status">{{ v.status }}</span></td>
+          <td>{{ v.distanceKm | number }}</td>
+          <td>{{ v.fuelLitres | number }}</td>
+          <td>{{ v.maintenanceCost | currency }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
