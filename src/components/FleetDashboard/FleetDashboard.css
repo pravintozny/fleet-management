@@ -1,0 +1,14 @@
+.fd { font-family: system-ui, sans-serif; padding: 1rem; }
+.fd__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.fd-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 0.75rem; background: #fff; }
+.fd-card__value { font-size: 1.75rem; font-weight: 600; }
+.fd-card__label { color: #57606a; font-size: 0.85rem; }
+.fd__controls { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.fd__table { width: 100%; border-collapse: collapse; }
+.fd__table th, .fd__table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #eaeef2; }
+.fd__empty { text-align: center; color: #57606a; }
+.fd-badge { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.8rem; color: #fff; }
+.fd-badge--active { background: #1a7f37; }
+.fd-badge--idle { background: #9a6700; }
+.fd-badge--maintenance { background: #bc4c00; }
+.fd-badge--offline { background: #6e7781; }
